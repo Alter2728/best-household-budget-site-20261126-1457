@@ -1,40 +1,39 @@
 <!DOCTYPE html>
+<!-- Shell: brand, seven linked pages, month pill, footer tools. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NestLedger — Household Budget</title>
-<meta name="description" content="NestLedger keeps a household budget in one place: income, spending, category budgets, savings goals and monthly reports.">
+<title>Pantry &amp; Pocket — Household Budget</title>
+<meta name="description" content="Pantry and Pocket keeps a household budget in one place: income, spending, envelopes, bills, savings goals, reports and a fair split of shared costs.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#/">
     <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 3 10.5h2.6V21h12.8V10.5H21Z" fill="currentColor"/><rect x="9.4" y="13.4" width="5.2" height="2.1" rx="1" fill="#f4ead8"/><rect x="9.4" y="16.6" width="5.2" height="2.1" rx="1" fill="#e8a13d"/></svg>
+      <svg viewBox="0 0 24 24" width="27" height="27"><path d="M7 3h10v3H7z" fill="currentColor"/><path d="M6 6h12l1 4v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9z" fill="currentColor" opacity="0.85"/><rect x="8" y="12" width="8" height="2" rx="1" fill="#f7efe4"/><rect x="8" y="15.5" width="5.5" height="2" rx="1" fill="#f7efe4"/></svg>
     </span>
-    <span class="brand-text">NestLedger<small>Household budget</small></span>
+    <span class="brand-text">Pantry &amp; Pocket<small>Household budget</small></span>
   </a>
   <nav class="mainnav" aria-label="Main">
     <a href="#/" data-nav="overview">Overview</a>
     <a href="#/transactions" data-nav="transactions">Transactions</a>
-    <a href="#/budgets" data-nav="budgets">Budgets</a>
-    <a href="#/goals" data-nav="goals">Savings goals</a>
+    <a href="#/budgets" data-nav="budgets">Envelopes</a>
+    <a href="#/bills" data-nav="bills">Bills</a>
+    <a href="#/goals" data-nav="goals">Goals &amp; debt</a>
     <a href="#/reports" data-nav="reports">Reports</a>
+    <a href="#/household" data-nav="household">Household</a>
   </nav>
-  <div class="month-switch" role="group" aria-label="Choose month">
-    <button type="button" id="month-prev" aria-label="Previous month">&#8249;</button>
-    <span id="month-label">November 2026</span>
-    <button type="button" id="month-next" aria-label="Next month">&#8250;</button>
-  </div>
+  <span class="month-pill">November 2026</span>
 </header>
 
 <main id="view" class="page" tabindex="-1"></main>
 
 <footer class="footer">
-  <p>NestLedger runs entirely in your browser. Your figures are stored on this device only — nothing is uploaded.</p>
+  <p>Pantry &amp; Pocket runs entirely in your browser. Figures are stored on this device only — nothing is uploaded, and the site makes no network requests.</p>
   <p><button type="button" class="linklike" id="reset-data">Restore the sample household</button> ·
-     <button type="button" class="linklike" id="export-csv">Download transactions as CSV</button></p>
+     <button type="button" class="linklike" id="export-csv">Download November entries as CSV</button></p>
 </footer>
 
 <script type="module" src="main.js"></script>

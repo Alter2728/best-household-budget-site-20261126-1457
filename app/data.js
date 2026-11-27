@@ -1,154 +1,96 @@
-// Seed data for the sample household (the Hartley family) and the shared
-// category catalogue. The store copies this into localStorage on first
-// visit; after that the household's own edits are what the site shows.
-
-export const CATEGORIES = [
-  { name: 'Housing', color: '#0f5257', group: 'Needs' },
-  { name: 'Groceries', color: '#3d8b5f', group: 'Needs' },
-  { name: 'Utilities', color: '#7a9e43', group: 'Needs' },
-  { name: 'Transport', color: '#4a7fa5', group: 'Needs' },
-  { name: 'Health', color: '#b56576', group: 'Needs' },
-  { name: 'Kids & school', color: '#e8a13d', group: 'Needs' },
-  { name: 'Dining out', color: '#d97b4f', group: 'Wants' },
-  { name: 'Entertainment', color: '#8e6bbf', group: 'Wants' },
-  { name: 'Subscriptions', color: '#5b8e7d', group: 'Wants' },
-  { name: 'Other', color: '#9c8b70', group: 'Wants' },
-];
-
-export const INCOME_SOURCES = ['Salary — Maya', 'Salary — Daniel', 'Freelance work', 'Other income'];
-
-export function categoryColor(name) {
-  const found = CATEGORIES.find((c) => c.name === name);
-  return found ? found.color : '#9c8b70';
-}
-
-export function categoryGroup(name) {
-  const found = CATEGORIES.find((c) => c.name === name);
-  return found ? found.group : 'Wants';
-}
-
-// Monthly spending limits per category, in dollars.
-export const SEED_BUDGETS = {
-  Housing: 1650,
-  Groceries: 720,
-  Utilities: 260,
-  Transport: 280,
-  Health: 180,
-  'Kids & school': 220,
-  'Dining out': 240,
-  Entertainment: 160,
-  Subscriptions: 110,
-  Other: 150,
+// Pantry & Pocket seed figures: one fictional household in Yogyakarta,
+// November 2026. Every total on the site is computed from these rows, so
+// the dashboard, envelopes and reports always agree with each other.
+export const HOUSEHOLD = {
+  name: 'Rina & Dimas Prasetyo',
+  city: 'Yogyakarta',
+  monthLabel: 'November 2026',
+  monthKey: '2026-11',
+  daysInMonth: 30,
+  todayDay: 27,
 };
 
-export const SEED_GOALS = [
-  { id: 'g1', name: 'Emergency fund', target: 12000, saved: 7450, note: 'Three months of essentials, kept in the savings account.' },
-  { id: 'g2', name: 'Family trip to Kyoto', target: 4500, saved: 1980, note: 'Flights and a small machiya stay, planned for April.' },
-  { id: 'g3', name: 'New washing machine', target: 900, saved: 640, note: 'The old one rattles through every spin cycle.' },
+export const CATEGORIES = [
+  { id: 'housing', label: 'Housing', group: 'needs', color: '#7c5cbf', budget: 3600000 },
+  { id: 'groceries', label: 'Groceries', group: 'needs', color: '#2e9e6b', budget: 2600000 },
+  { id: 'utilities', label: 'Utilities', group: 'needs', color: '#3a8fd9', budget: 950000 },
+  { id: 'transport', label: 'Transport', group: 'needs', color: '#e08a2e', budget: 700000 },
+  { id: 'children', label: 'Children', group: 'needs', color: '#d95f8e', budget: 1200000 },
+  { id: 'health', label: 'Health', group: 'needs', color: '#4db6ac', budget: 500000 },
+  { id: 'household', label: 'Household', group: 'needs', color: '#8a7a5b', budget: 500000 },
+  { id: 'eating', label: 'Eating out', group: 'wants', color: '#e05b4d', budget: 600000 },
+  { id: 'personal', label: 'Personal', group: 'wants', color: '#b06ab3', budget: 600000 },
+  { id: 'subscriptions', label: 'Subscriptions', group: 'wants', color: '#5b7fe0', budget: 200000 },
+  { id: 'giving', label: 'Giving', group: 'wants', color: '#c9a227', budget: 250000 },
+  { id: 'savings', label: 'Savings', group: 'saved', color: '#1f7a4d', budget: 2500000 },
 ];
 
-// Each transaction: id, date (YYYY-MM-DD), description, kind ('in' | 'out'),
-// category (an expense category, or an income source when kind is 'in'),
-// amount in dollars.
 export const SEED_TRANSACTIONS = [
-  // ---- June 2026 ----
-  { id: 't57', date: '2026-06-01', description: 'Maya — monthly salary', kind: 'in', category: 'Salary — Maya', amount: 3420 },
-  { id: 't58', date: '2026-06-01', description: 'Daniel — monthly salary', kind: 'in', category: 'Salary — Daniel', amount: 2890 },
-  { id: 't59', date: '2026-06-02', description: 'Rent — Maple Street flat', kind: 'out', category: 'Housing', amount: 1650 },
-  { id: 't60', date: '2026-06-05', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 158.2 },
-  { id: 't61', date: '2026-06-09', description: 'Electricity bill', kind: 'out', category: 'Utilities', amount: 82.4 },
-  { id: 't62', date: '2026-06-12', description: 'Weekly shop — market hall', kind: 'out', category: 'Groceries', amount: 144.65 },
-  { id: 't63', date: '2026-06-15', description: 'Monthly transit passes', kind: 'out', category: 'Transport', amount: 118 },
-  { id: 't64', date: '2026-06-19', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 151.3 },
-  { id: 't65', date: '2026-06-22', description: 'Barbecue supplies for the street party', kind: 'out', category: 'Dining out', amount: 67.9 },
-  { id: 't66', date: '2026-06-26', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 149.85 },
-  { id: 't67', date: '2026-06-27', description: 'Streaming and music plans', kind: 'out', category: 'Subscriptions', amount: 42.97 },
-
-  // ---- July 2026 ----
-  { id: 't68', date: '2026-07-01', description: 'Maya — monthly salary', kind: 'in', category: 'Salary — Maya', amount: 3420 },
-  { id: 't69', date: '2026-07-01', description: 'Daniel — monthly salary', kind: 'in', category: 'Salary — Daniel', amount: 2890 },
-  { id: 't70', date: '2026-07-02', description: 'Rent — Maple Street flat', kind: 'out', category: 'Housing', amount: 1650 },
-  { id: 't71', date: '2026-07-04', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 166.4 },
-  { id: 't72', date: '2026-07-08', description: 'Water and broadband', kind: 'out', category: 'Utilities', amount: 91.75 },
-  { id: 't73', date: '2026-07-11', description: 'Weekly shop — market hall', kind: 'out', category: 'Groceries', amount: 152.1 },
-  { id: 't74', date: '2026-07-14', description: 'Train tickets — day at the coast', kind: 'out', category: 'Transport', amount: 86.5 },
-  { id: 't75', date: '2026-07-18', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 159.75 },
-  { id: 't76', date: '2026-07-21', description: 'Ice creams and fish and chips', kind: 'out', category: 'Dining out', amount: 54.3 },
-  { id: 't77', date: '2026-07-25', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 148.6 },
-  { id: 't78', date: '2026-07-28', description: 'Sun cream and beach towels', kind: 'out', category: 'Other', amount: 43.2 },
-
-  // ---- August 2026 ----
-  { id: 't79', date: '2026-08-01', description: 'Maya — monthly salary', kind: 'in', category: 'Salary — Maya', amount: 3420 },
-  { id: 't80', date: '2026-08-01', description: 'Daniel — monthly salary', kind: 'in', category: 'Salary — Daniel', amount: 2890 },
-  { id: 't81', date: '2026-08-02', description: 'Rent — Maple Street flat', kind: 'out', category: 'Housing', amount: 1650 },
-  { id: 't82', date: '2026-08-05', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 161.9 },
-  { id: 't83', date: '2026-08-08', description: 'Electricity bill', kind: 'out', category: 'Utilities', amount: 88.15 },
-  { id: 't84', date: '2026-08-12', description: 'Weekly shop — market hall', kind: 'out', category: 'Groceries', amount: 147.35 },
-  { id: 't85', date: '2026-08-15', description: 'Petrol for the family visit', kind: 'out', category: 'Transport', amount: 74.6 },
-  { id: 't86', date: '2026-08-19', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 155.2 },
-  { id: 't87', date: '2026-08-22', description: 'Back-to-school shoes', kind: 'out', category: 'Kids & school', amount: 96 },
-  { id: 't88', date: '2026-08-26', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 150.45 },
-  { id: 't89', date: '2026-08-29', description: 'Freelance brochure design', kind: 'in', category: 'Freelance work', amount: 380 },
-
-  // ---- September 2026 ----
-  { id: 't01', date: '2026-09-01', description: 'Maya — monthly salary', kind: 'in', category: 'Salary — Maya', amount: 3420 },
-  { id: 't02', date: '2026-09-01', description: 'Daniel — monthly salary', kind: 'in', category: 'Salary — Daniel', amount: 2890 },
-  { id: 't03', date: '2026-09-02', description: 'Rent — Maple Street flat', kind: 'out', category: 'Housing', amount: 1650 },
-  { id: 't04', date: '2026-09-03', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 168.4 },
-  { id: 't05', date: '2026-09-05', description: 'Electricity bill', kind: 'out', category: 'Utilities', amount: 96.2 },
-  { id: 't06', date: '2026-09-07', description: 'Monthly transit passes', kind: 'out', category: 'Transport', amount: 118 },
-  { id: 't07', date: '2026-09-10', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 152.75 },
-  { id: 't08', date: '2026-09-12', description: 'School supplies for Priya', kind: 'out', category: 'Kids & school', amount: 84.3 },
-  { id: 't09', date: '2026-09-14', description: 'Pizza night with the neighbours', kind: 'out', category: 'Dining out', amount: 58.5 },
-  { id: 't10', date: '2026-09-17', description: 'Weekly shop — market hall', kind: 'out', category: 'Groceries', amount: 141.1 },
-  { id: 't11', date: '2026-09-19', description: 'Freelance logo commission', kind: 'in', category: 'Freelance work', amount: 450 },
-  { id: 't12', date: '2026-09-21', description: 'Pharmacy — inhaler refill', kind: 'out', category: 'Health', amount: 34.8 },
-  { id: 't13', date: '2026-09-24', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 159.9 },
-  { id: 't14', date: '2026-09-26', description: 'Streaming and music plans', kind: 'out', category: 'Subscriptions', amount: 42.97 },
-  { id: 't15', date: '2026-09-28', description: 'Cinema tickets, family of four', kind: 'out', category: 'Entertainment', amount: 64 },
-
-  // ---- October 2026 ----
-  { id: 't16', date: '2026-10-01', description: 'Maya — monthly salary', kind: 'in', category: 'Salary — Maya', amount: 3420 },
-  { id: 't17', date: '2026-10-01', description: 'Daniel — monthly salary', kind: 'in', category: 'Salary — Daniel', amount: 2890 },
-  { id: 't18', date: '2026-10-02', description: 'Rent — Maple Street flat', kind: 'out', category: 'Housing', amount: 1650 },
-  { id: 't19', date: '2026-10-04', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 171.25 },
-  { id: 't20', date: '2026-10-06', description: 'Water and broadband', kind: 'out', category: 'Utilities', amount: 88.4 },
-  { id: 't21', date: '2026-10-08', description: 'Petrol and parking', kind: 'out', category: 'Transport', amount: 132.6 },
-  { id: 't22', date: '2026-10-11', description: 'Weekly shop — market hall', kind: 'out', category: 'Groceries', amount: 148.2 },
-  { id: 't23', date: '2026-10-13', description: 'Dentist check-ups', kind: 'out', category: 'Health', amount: 120 },
-  { id: 't24', date: '2026-10-15', description: 'Birthday dinner for Grandma', kind: 'out', category: 'Dining out', amount: 112.4 },
-  { id: 't25', date: '2026-10-18', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 163.55 },
-  { id: 't26', date: '2026-10-20', description: 'Winter coats for the kids', kind: 'out', category: 'Kids & school', amount: 139.98 },
-  { id: 't27', date: '2026-10-22', description: 'Sold the spare bike', kind: 'in', category: 'Other income', amount: 180 },
-  { id: 't28', date: '2026-10-25', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 155.3 },
-  { id: 't29', date: '2026-10-27', description: 'Streaming and music plans', kind: 'out', category: 'Subscriptions', amount: 42.97 },
-  { id: 't30', date: '2026-10-29', description: 'Board game for family night', kind: 'out', category: 'Entertainment', amount: 39.5 },
-
-  // ---- November 2026 ----
-  { id: 't31', date: '2026-11-01', description: 'Maya — monthly salary', kind: 'in', category: 'Salary — Maya', amount: 3420 },
-  { id: 't32', date: '2026-11-01', description: 'Daniel — monthly salary', kind: 'in', category: 'Salary — Daniel', amount: 2890 },
-  { id: 't33', date: '2026-11-02', description: 'Rent — Maple Street flat', kind: 'out', category: 'Housing', amount: 1650 },
-  { id: 't34', date: '2026-11-03', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 176.85 },
-  { id: 't35', date: '2026-11-05', description: 'Electricity and gas', kind: 'out', category: 'Utilities', amount: 121.6 },
-  { id: 't36', date: '2026-11-07', description: 'Monthly transit passes', kind: 'out', category: 'Transport', amount: 118 },
-  { id: 't37', date: '2026-11-09', description: 'School trip contribution', kind: 'out', category: 'Kids & school', amount: 45 },
-  { id: 't38', date: '2026-11-10', description: 'Weekly shop — market hall', kind: 'out', category: 'Groceries', amount: 149.6 },
-  { id: 't39', date: '2026-11-12', description: 'Freelance website fixes', kind: 'in', category: 'Freelance work', amount: 620 },
-  { id: 't40', date: '2026-11-14', description: 'Sushi lunch, date day', kind: 'out', category: 'Dining out', amount: 74.2 },
-  { id: 't41', date: '2026-11-16', description: 'Pharmacy — vitamins and plasters', kind: 'out', category: 'Health', amount: 28.45 },
-  { id: 't42', date: '2026-11-17', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 161.35 },
-  { id: 't43', date: '2026-11-19', description: 'Streaming and music plans', kind: 'out', category: 'Subscriptions', amount: 42.97 },
-  { id: 't44', date: '2026-11-21', description: 'Theatre tickets — school play', kind: 'out', category: 'Entertainment', amount: 52 },
-  { id: 't45', date: '2026-11-23', description: 'Weekly shop — FreshMart', kind: 'out', category: 'Groceries', amount: 158.9 },
-  { id: 't46', date: '2026-11-25', description: 'New kettle', kind: 'out', category: 'Other', amount: 39.99 },
-  { id: 't47', date: '2026-11-06', description: 'Car insurance, monthly', kind: 'out', category: 'Transport', amount: 148 },
-  { id: 't48', date: '2026-11-08', description: 'Swimming lessons — Priya and Tom', kind: 'out', category: 'Kids & school', amount: 72 },
-  { id: 't49', date: '2026-11-15', description: 'Cabin deposit — weekend in the hills', kind: 'out', category: 'Entertainment', amount: 210 },
-  { id: 't50', date: '2026-11-18', description: 'Winter boots for Maya', kind: 'out', category: 'Other', amount: 89.5 },
-  { id: 't51', date: '2026-11-20', description: 'Bulk store run — pantry staples', kind: 'out', category: 'Groceries', amount: 132.4 },
-  { id: 't52', date: '2026-11-22', description: 'Mobile phone plans', kind: 'out', category: 'Subscriptions', amount: 55 },
-  { id: 't53', date: '2026-11-24', description: 'Takeaway curry, Friday treat', kind: 'out', category: 'Dining out', amount: 46.8 },
-  { id: 't54', date: '2026-10-09', description: 'Car insurance, monthly', kind: 'out', category: 'Transport', amount: 148 },
-  { id: 't55', date: '2026-10-16', description: 'Mobile phone plans', kind: 'out', category: 'Subscriptions', amount: 55 },
-  { id: 't56', date: '2026-10-23', description: 'Plumber — leaking tap fixed', kind: 'out', category: 'Housing', amount: 95 },
+  { id: 't01', date: '2026-11-01', kind: 'income', category: 'income', label: 'Rina salary — school payroll', amount: 12500000, who: 'Rina' },
+  { id: 't02', date: '2026-11-01', kind: 'expense', category: 'housing', label: 'House rent, November', amount: 3500000, who: 'Shared' },
+  { id: 't03', date: '2026-11-02', kind: 'expense', category: 'groceries', label: 'Weekly shop — rice, eggs, vegetables', amount: 685000, who: 'Rina' },
+  { id: 't04', date: '2026-11-03', kind: 'expense', category: 'children', label: 'Nadia school fees', amount: 850000, who: 'Shared' },
+  { id: 't05', date: '2026-11-04', kind: 'expense', category: 'transport', label: 'Motorbike fuel, full tank', amount: 350000, who: 'Dimas' },
+  { id: 't06', date: '2026-11-05', kind: 'income', category: 'income', label: 'Dimas salary — workshop', amount: 5750000, who: 'Dimas' },
+  { id: 't07', date: '2026-11-06', kind: 'expense', category: 'groceries', label: 'Market run — chicken, tofu, fruit', amount: 542000, who: 'Rina' },
+  { id: 't08', date: '2026-11-07', kind: 'expense', category: 'eating', label: 'Family lunch after swimming', amount: 185000, who: 'Shared' },
+  { id: 't09', date: '2026-11-08', kind: 'expense', category: 'household', label: 'Cleaning supplies and detergent', amount: 324000, who: 'Rina' },
+  { id: 't10', date: '2026-11-09', kind: 'expense', category: 'groceries', label: 'Weekly shop — milk, bread, spices', amount: 718000, who: 'Rina' },
+  { id: 't11', date: '2026-11-10', kind: 'expense', category: 'personal', label: 'Work shoes for Dimas', amount: 389000, who: 'Dimas' },
+  { id: 't12', date: '2026-11-11', kind: 'expense', category: 'health', label: 'Pharmacy — vitamins and plasters', amount: 164000, who: 'Rina' },
+  { id: 't13', date: '2026-11-12', kind: 'expense', category: 'utilities', label: 'Electricity token and bill', amount: 412000, who: 'Shared' },
+  { id: 't14', date: '2026-11-13', kind: 'expense', category: 'transport', label: 'Ride to clinic and back', amount: 128000, who: 'Rina' },
+  { id: 't15', date: '2026-11-14', kind: 'income', category: 'income', label: 'Weekend tutoring, four sessions', amount: 1250000, who: 'Rina' },
+  { id: 't16', date: '2026-11-15', kind: 'expense', category: 'savings', label: 'Transfer to emergency fund', amount: 2000000, who: 'Shared' },
+  { id: 't17', date: '2026-11-16', kind: 'expense', category: 'groceries', label: 'Weekly shop — fish and greens', amount: 496000, who: 'Dimas' },
+  { id: 't18', date: '2026-11-17', kind: 'expense', category: 'children', label: 'Story books and pencils', amount: 210000, who: 'Rina' },
+  { id: 't19', date: '2026-11-18', kind: 'expense', category: 'utilities', label: 'Home internet, November', amount: 299000, who: 'Shared' },
+  { id: 't20', date: '2026-11-19', kind: 'expense', category: 'eating', label: 'Dinner with grandparents', amount: 240000, who: 'Shared' },
+  { id: 't21', date: '2026-11-20', kind: 'expense', category: 'utilities', label: 'Water bill', amount: 138000, who: 'Shared' },
+  { id: 't22', date: '2026-11-21', kind: 'expense', category: 'health', label: 'Dental check for Bimo', amount: 275000, who: 'Shared' },
+  { id: 't23', date: '2026-11-22', kind: 'expense', category: 'transport', label: 'Parking and tolls', amount: 75000, who: 'Dimas' },
+  { id: 't24', date: '2026-11-23', kind: 'expense', category: 'household', label: 'Laundry service, two loads', amount: 90000, who: 'Rina' },
+  { id: 't25', date: '2026-11-24', kind: 'expense', category: 'subscriptions', label: 'Film streaming, family plan', amount: 79000, who: 'Shared' },
+  { id: 't26', date: '2026-11-24', kind: 'expense', category: 'subscriptions', label: 'Music app, monthly', amount: 55000, who: 'Dimas' },
+  { id: 't27', date: '2026-11-25', kind: 'expense', category: 'eating', label: 'Coffee and snacks at the market', amount: 96000, who: 'Rina' },
+  { id: 't28', date: '2026-11-25', kind: 'expense', category: 'personal', label: 'Haircuts, Rina and Nadia', amount: 80000, who: 'Rina' },
+  { id: 't29', date: '2026-11-26', kind: 'expense', category: 'giving', label: 'Neighbourhood food bank', amount: 200000, who: 'Shared' },
 ];
+
+export const SEED_BILLS = [
+  { id: 'b1', label: 'House rent', due: '2026-11-01', amount: 3500000, paid: true },
+  { id: 'b2', label: 'School fees', due: '2026-11-03', amount: 850000, paid: true },
+  { id: 'b3', label: 'Electricity', due: '2026-11-12', amount: 412000, paid: true },
+  { id: 'b4', label: 'Home internet', due: '2026-11-18', amount: 299000, paid: true },
+  { id: 'b5', label: 'Water', due: '2026-11-20', amount: 138000, paid: true },
+  { id: 'b6', label: 'Credit card statement', due: '2026-11-28', amount: 1275000, paid: false },
+  { id: 'b7', label: 'Motorbike insurance', due: '2026-11-30', amount: 450000, paid: false },
+];
+
+export const SEED_GOALS = [
+  { id: 'g1', label: 'Emergency fund', note: 'Six months of essentials, kept separate', target: 30000000, saved: 18400000, color: '#1f7a4d' },
+  { id: 'g2', label: 'School fees 2027', note: 'Nadia and Bimo, next school year', target: 12000000, saved: 5250000, color: '#d95f8e' },
+  { id: 'g3', label: 'Motorbike repair fund', note: 'Tyres, service and a new battery', target: 4000000, saved: 2800000, color: '#e08a2e' },
+  { id: 'g4', label: 'Family trip to Solo', note: 'Train, two nights and meals', target: 9000000, saved: 3600000, color: '#3a8fd9' },
+];
+
+export const MEMBERS = [
+  { name: 'Rina Prasetyo', role: 'Teacher, plus weekend tutoring', income: 13750000 },
+  { name: 'Dimas Prasetyo', role: 'Workshop technician', income: 5750000 },
+  { name: 'Nadia, 9', role: 'Primary school, year 4', income: 0 },
+  { name: 'Bimo, 6', role: 'Kindergarten, final year', income: 0 },
+];
+
+export const HISTORY = [
+  { label: 'Jun', income: 18200000, expense: 13900000 },
+  { label: 'Jul', income: 18200000, expense: 14600000 },
+  { label: 'Aug', income: 19500000, expense: 13200000 },
+  { label: 'Sep', income: 18700000, expense: 14100000 },
+  { label: 'Oct', income: 19500000, expense: 13840000 },
+];
+
+export const OCTOBER_BY_CATEGORY = {
+  housing: 3500000, groceries: 2680000, utilities: 905000, transport: 640000,
+  children: 1180000, health: 360000, household: 455000, eating: 690000,
+  personal: 520000, subscriptions: 134000, giving: 150000, savings: 1600000,
+};
